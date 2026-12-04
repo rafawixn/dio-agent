@@ -57,8 +57,60 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa código em busca de vulnerabilidades e explica riscos e correções | "Você pode analisar este código em busca de vulnerabilidades?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+---
+
+## 🔐 Especialização em segurança cibernética
+
+O DIO Agent também ajuda estudantes a aprender segurança cibernética por meio de análises defensivas de código. A especialização busca explicar vulnerabilidades, riscos e correções com evidências e linguagem acessível, para que o estudante entenda o raciocínio e possa validar as mudanças.
+
+### Objetivo e limites da análise
+
+A análise considera o código fornecido, seu contexto e as operações sensíveis envolvidas. O agente diferencia vulnerabilidades confirmadas de riscos que dependem do ambiente e não presume que um programa local esteja exposto à internet. A orientação é educativa e não substitui uma auditoria completa.
+
+Analise apenas código próprio ou autorizado. Não use os exemplos para testar sistemas de terceiros. O agente não deve expor segredos encontrados nem alterar arquivos sem autorização explícita.
+
+### Arquivos criados
+
+- [Fundamentos de segurança da informação](agent/knowledge/security-basics.md): explica vulnerabilidade, ameaça, risco, exploração, tríade CIA e boas práticas.
+- [Skill de análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md): orienta o processo de análise, a avaliação dos achados e a validação das correções. O [README da skill](skills/vulnerability-analysis/README.md) apresenta seu uso para estudantes.
+- `evidencias/`: pasta reservada para registros futuros; está vazia e ainda não contém capturas ou relatórios.
+
+### Arquivos atualizados
+
+- `AGENTS.md`: registra a base de conhecimento de segurança e a skill para o agente consultá-las.
+- `README.md`: apresenta a especialização, o exemplo local e como validá-lo.
+- `app.py`: exemplo local de login com SQLite; a consulta de login usa parâmetros para evitar SQL Injection.
+- `.gitignore`: ignora o banco local `/usuarios.db`, que é criado ao executar o exemplo.
+
+### Executar o exemplo
+
+Com Python 3 instalado, abra um terminal na raiz do projeto e execute:
+
+```bash
+python app.py
+```
+
+O programa solicita usuário e senha e cria ou usa `usuarios.db` na pasta atual. Execute o exemplo somente localmente e com os dados de demonstração descritos abaixo.
+
+### Verificar manualmente a correção de SQL Injection
+
+Faça estes testes somente no exemplo local, na raiz do projeto:
+
+1. Execute `python app.py` e informe o usuário `aluno` e a senha `123456`. O resultado esperado é “Login realizado com sucesso!”.
+2. Execute novamente e informe uma senha incorreta para `aluno`. O resultado esperado é “Usuário ou senha incorretos.”
+3. Em outra execução, informe no campo de usuário o texto `' OR 1=1 --` e qualquer senha. O resultado esperado também é “Usuário ou senha incorretos.”: a entrada deve ser comparada como texto, sem alterar a consulta.
+
+A verificação manual anterior confirmou o sucesso do login de demonstração e a rejeição da entrada de teste em um ambiente temporário. Esses resultados não foram salvos como relatório ou captura.
+
+### Limitações do exemplo e evidências
+
+`app.py` é um exemplo didático, não um sistema pronto para produção. Ele insere a credencial fixa e fraca `aluno` / `123456`, armazena senhas em texto simples e mostra a senha enquanto ela é digitada no terminal. Não use credenciais ou dados reais. A consulta parametrizada corrige a SQL Injection nessa consulta específica, mas não torna o restante do exemplo seguro para produção.
+
+A pasta `evidencias/` está reservada para registros futuros, mas está vazia no momento. Ainda não há capturas ou relatórios para consultar; não interprete a ausência desses arquivos como evidência adicional de segurança. Para documentar testes futuros, registre o ambiente, os casos executados e os resultados, removendo dados sensíveis.
 
 ---
 
